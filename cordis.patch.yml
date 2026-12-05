@@ -1,11 +1,10 @@
-# DSH bundle: MCP-клиент Blender.
+# DSH bundle: MCP-клиент Blender (резервный путь установки).
 #
-# Этот патч — резервная копия определения сервера. В рабочем проекте
-# подключение живёт не здесь, а в <проект>/.dsh/mcp.json (см. project/mcp.json),
-# чтобы Blender был доступен только одному проекту, а не всему профилю.
+# В рабочем проекте подключение живёт не здесь, а в <проект>/.dsh/mcp.json
+# (см. project/mcp.json и project/mcp.background.json), чтобы Blender был
+# доступен только одному проекту, а не всему профилю.
 #
-# Путь к blender-mcp.exe поправь под свою машину:
-#   C:\Users\<user>\AppData\Local\Programs\Python\Python314\Scripts\blender-mcp.exe
+# Путь к blender-mcp.exe поправь под свою машину.
 - insert:
     - id: blender-mcp
       name: '@deepseek-ai/dsh-mcp-client'
@@ -18,3 +17,19 @@
           BLENDER_HOST: 127.0.0.1
           BLENDER_PORT: '9876'
         failOnStartupError: true
+
+# Вариант «Blender в фоне»: вместо exe — обёртка, которая поднимет blender -b,
+# если порт свободен (нужен локальный клон репозитория).
+#
+# - insert:
+#     - id: blender-mcp
+#       name: '@deepseek-ai/dsh-mcp-client'
+#       config:
+#         serverName: blender
+#         transport: stdio
+#         command: 'node'
+#         args: ['D:\REPOS\GOS\blender-mcp\scripts\with-blender.mjs']
+#         env:
+#           BLENDER_HOST: 127.0.0.1
+#           BLENDER_PORT: '9876'
+#         failOnStartupError: true

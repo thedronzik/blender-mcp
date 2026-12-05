@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="blender-mcp — Blender MCP for DeepSeek Harness">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1020"/>
+      <stop offset="0.55" stop-color="#0d1830"/>
+      <stop offset="1" stop-color="#122140"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5b8cff"/>
+      <stop offset="1" stop-color="#2fc9b4"/>
+    </linearGradient>
+    <linearGradient id="blender" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb14e"/>
+      <stop offset="1" stop-color="#f2682a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f2892a" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#f2892a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="320" rx="20" fill="url(#bg)"/>
+  <rect width="1280" height="320" rx="20" fill="url(#grid)"/>
+  <ellipse cx="1150" cy="-30" rx="380" ry="300" fill="url(#glow)"/>
+
+  <!-- icon: isometric cube, Blender orange -->
+  <g transform="translate(72 92) scale(0.27)">
+    <rect width="512" height="512" rx="112" fill="#0e1a33"/>
+    <rect x="1.5" y="1.5" width="509" height="509" rx="110.5" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="3"/>
+    <g stroke="#0e1a33" stroke-width="10" stroke-linejoin="round">
+      <path d="M256 96 L382 169 L382 343 L256 416 L130 343 L130 169 Z" fill="url(#blender)"/>
+      <path d="M256 96 L382 169 L256 242 L130 169 Z" fill="#ffc874"/>
+      <path d="M256 242 L382 169 L382 343 L256 416 Z" fill="#e0601f"/>
+    </g>
+    <circle cx="256" cy="242" r="26" fill="#0e1a33" fill-opacity="0.35"/>
+    <path d="M392 392 a34 34 0 1 0 0 0" fill="none" stroke="#2fc9b4" stroke-width="0"/>
+  </g>
+
+  <!-- wordmark -->
+  <g font-family="ui-sans-serif, -apple-system, 'Segoe UI', sans-serif">
+    <text x="248" y="156" font-size="66" font-weight="700" fill="#f4f8ff" letter-spacing="-1.5">blender-mcp</text>
+    <text x="250" y="194" font-size="20" fill="#9fb4d8">Blender MCP for DeepSeek Harness</text>
+    <text x="250" y="226" font-size="18" fill="#6f86ad">scene <tspan fill="#5b8cff">→</tspan> bpy <tspan fill="#2fc9b4">→</tspan> files</text>
+  </g>
+
+  <!-- chips -->
+  <g font-family="ui-sans-serif, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">
+    <rect x="248" y="254" width="46" height="26" rx="13" fill="#12294a" stroke="#2a4468"/>
+    <text x="271" y="271" fill="#a9c1e6" text-anchor="middle">MIT</text>
+    <rect x="302" y="254" width="92" height="26" rx="13" fill="#12294a" stroke="#2a4468"/>
+    <text x="348" y="271" fill="#a9c1e6" text-anchor="middle">Blender 5.3</text>
+    <rect x="402" y="254" width="176" height="26" rx="13" fill="#0f1d33" stroke="#22345a"/>
+    <text x="490" y="271" fill="#8299bd" text-anchor="middle">mcp__blender__* over stdio</text>
+  </g>
+
+  <!-- transport chain -->
+  <g font-family="ui-sans-serif, -apple-system, 'Segoe UI', sans-serif">
+    <g>
+      <rect x="724" y="150" width="112" height="48" rx="24" fill="#12294a" stroke="#2f4d7e" stroke-width="1.5"/>
+      <text x="780" y="180" font-size="15" fill="#cfe0ff" text-anchor="middle">DSH</text>
+    </g>
+    <path d="M844 174 h26 m-8 -6 l8 6 l-8 6" fill="none" stroke="#3f5d8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="878" y="150" width="140" height="48" rx="24" fill="#161f3c" stroke="#3b3f7d" stroke-width="1.5"/>
+      <text x="948" y="180" font-size="15" fill="#d9d2ff" text-anchor="middle">stdio MCP</text>
+    </g>
+    <path d="M1026 174 h26 m-8 -6 l8 6 l-8 6" fill="none" stroke="#3f5d8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="1060" y="150" width="156" height="48" rx="24" fill="#0f2f2a" stroke="#2f7d6b" stroke-width="1.5"/>
+      <text x="1138" y="180" font-size="15" fill="#9ff0d6" text-anchor="middle">:9876 bpy</text>
+    </g>
+
+    <g font-size="11.5">
+      <rect x="866" y="118" width="60" height="22" rx="11" fill="#0e1a30" stroke="#22345a"/>
+      <text x="896" y="133" fill="#7f92b8" text-anchor="middle">GUI</text>
+      <rect x="1004" y="118" width="96" height="22" rx="11" fill="#0e1a30" stroke="#22345a"/>
+      <text x="1052" y="133" fill="#7f92b8" text-anchor="middle">-b (background)</text>
+    </g>
+    <text x="780" y="224" font-size="11.5" fill="#5f7396" text-anchor="middle">any session</text>
+    <text x="1138" y="224" font-size="11.5" fill="#5f7396" text-anchor="middle">no window, no taskbar</text>
+  </g>
+</svg>

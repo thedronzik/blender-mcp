@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "blender": {
+      "command": "node",
+      "args": [
+        "D:\\REPOS\\GOS\\blender-mcp\\scripts\\with-blender.mjs"
+      ],
+      "env": {
+        "BLENDER_HOST": "127.0.0.1",
+        "BLENDER_PORT": "9876",
+        "BLENDER_MCP_EXE": "C:\\Users\\thedr\\AppData\\Local\\Programs\\Python\\Python314\\Scripts\\blender-mcp.exe"
+      },
+      "toolCallTimeoutMs": 120000
+    }
+  }
+}

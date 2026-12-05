@@ -1,15 +1,35 @@
 {
   "name": "@thedronzik/blender-mcp",
-  "version": "2.1.0",
-  "private": true,
+  "version": "1.0.0",
+  "description": "Blender MCP for DeepSeek Harness: scene reads, bpy code, assets and renders from one stdio server, with an optional background Blender so it works with the app closed.",
   "type": "module",
-  "description": "DSH MCP bundle for Blender: mcp-for-blender addon over stdio (Blender socket 127.0.0.1:9876)",
+  "exports": {
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
   "files": [
-    "cordis.patch.yml",
-    "project",
     "scripts",
-    "docs"
+    "project",
+    "assets",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
   ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "blender",
+    "blender-mcp",
+    "mcp",
+    "bpy"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"

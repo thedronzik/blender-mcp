@@ -1,84 +1,119 @@
-# blender-mcp
+<p align="center">
+  <img src="assets/banner.svg" alt="blender-mcp — Blender MCP для DeepSeek Harness" width="100%">
+</p>
 
-MCP-сервер Blender для DeepSeek Harness: аддон `MCP for Blender` ([mcp-for-blender](https://mcp-for-blender.com/)) +
-stdio-сервер `blender-mcp.exe`, который говорит с Blender по сокету `127.0.0.1:9876`.
+<p align="center">
+  <a href="https://github.com/thedronzik/blender-mcp/releases"><img alt="version" src="https://img.shields.io/badge/version-1.0.0-4d6bfe?style=flat-square"></a>
+  <a href="./LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-39d3c3?style=flat-square"></a>
+  <img alt="Blender" src="https://img.shields.io/badge/Blender-5.3-f2682a?style=flat-square">
+  <img alt="transport" src="https://img.shields.io/badge/MCP-stdio-6b7fa8?style=flat-square">
+  <a href="CHANGELOG.md"><img alt="changelog" src="https://img.shields.io/badge/changelog-1.0.0-6b7fa8?style=flat-square"></a>
+</p>
 
-Репозиторий существует, потому что профиль DSH периодически чистится
-(`check-profile.ps1`, обновления бандлов), и локальная папка
-`D:\REPOS\GOS\.dsh-bundles\blender-mcp` однажды оказалась пустой. Здесь лежит
-версионируемое определение сервера — его можно восстановить в любой момент.
+<p align="center">
+  <b>Blender в DeepSeek Harness: сцена, bpy-код, ассеты и рендеры через один MCP-сервер —
+  причём Blender может быть закрыт, окно поднимается в фоне и в панели задач не висит.</b>
+</p>
 
-## Что где лежит
+---
 
-| Файл | Назначение |
-| --- | --- |
-| `project/mcp.json` | Рабочее подключение: кладётся в `<проект>/.dsh/mcp.json` |
-| `scripts/install-project.mjs` | Мержит запись `blender` в `.dsh/mcp.json` проекта |
-| `cordis.patch.yml` | Тот же сервер как DSH-бандл (резервный путь установки) |
-| `package.json` | Манифест бандла (`dsh.bundle.patch`) |
+## Что это
 
-## Главное правило
+MCP-сервер [`mcp-for-blender`](https://mcp-for-blender.com/) (бывший `blender-mcp`) плюс
+тонкий слой, который делает его пригодным для работы без открытого Blender.
 
-Blender подключается **только в один проект** — через `.dsh/mcp.json` в его
-корне. В профиль DSH (`~/.dsh/profiles/<name>/`) бандл не добавляется:
-глобальный Blender раздувает контекст всех сессий и ломается при чистке профиля.
+| Часть | Где живёт | Роль |
+| --- | --- | --- |
+| `blender-mcp.exe` | Python 3.14, `…\Scripts\` | stdio-сервер: инструменты `mcp__blender__*` |
+| `blender_mcp.py` | аддон Blender (`…\5.3\scripts\addons\`) | сокет `127.0.0.1:9876` внутри Blender, протокол 17 |
+| `scripts/background-blender.py` | этот репозиторий | поднимает тот же сокет в `blender -b` — без окна |
+| `scripts/with-blender.mjs` | этот репозиторий | точка входа MCP: переиспользует живой Blender или поднимает фоновый |
+
+Репозиторий появился после того, как чистка профиля DSH удалила локальный бандл
+`D:\REPOS\GOS\.dsh-bundles\blender-mcp`. Определение сервера теперь лежит здесь и
+восстанавливается одной командой.
 
 ## Установка
 
-### 1. Сервер (Python, один раз на машину)
+### 1. Сервер и аддон (один раз на машину)
 
 ```powershell
-uvx mcp-for-blender --help          # проверка, что CLI доступен
+uvx mcp-for-blender --help          # CLI на месте
 uvx mcp-for-blender install-addon   # положить аддон в Blender
 ```
 
-После установки аддона: Blender → Preferences → Add-ons → включить
-`Interface: Blender MCP` (включён по умолчанию, версия 2.1). Сервер сокета
-стартует автоматически при загрузке сцены; вручную — 3D Viewport → Sidebar
-(`N`) → вкладка **MCP for Blender** → *Connect to MCP server*.
+После установки: Blender → Preferences → Add-ons → включить `Interface: Blender MCP`
+(версия 2.1). Аддон сам поднимает сервер при загрузке сцены; вручную —
+3D Viewport → `N` → вкладка **MCP for Blender** → *Connect to MCP server*.
 
-На этой машине сервер уже стоит:
-`C:\Users\thedr\AppData\Local\Programs\Python\Python314\Scripts\blender-mcp.exe`.
-
-### 2. Подключение к проекту
+### 2. Подключение только к проекту
 
 ```powershell
 cd D:\REPOS\GOS\alabuga-3d
-node <путь к репо>\scripts\install-project.mjs --cwd .
+node D:\REPOS\GOS\blender-mcp\scripts\install-project.mjs --cwd .
 ```
 
-или вручную — скопировать `project/mcp.json` в `<проект>/.dsh/mcp.json`
-(если файл уже есть, добавить только блок `blender` в `mcpServers`).
+Пишет `<проект>/.dsh/mcp.json`, остальные серверы не трогает. В профиль DSH не
+ставится: глобальный Blender раздувает контекст каждой сессии.
 
-Эквивалент через штатный хелпер DSH:
+## Два режима
+
+| Режим | Что происходит | Команда |
+| --- | --- | --- |
+| **background** (по умолчанию) | если порт `9876` свободен — поднимается `blender -b` без окна и живёт между сессиями; если открыт GUI Blender — просто подключается к нему | `install-project.mjs` |
+| **gui** | сервер сразу говорит с уже открытым Blender, ничего не запускает | `install-project.mjs --mode gui` |
+
+Фоновый Blender не виден в панели задач и не перезапускается на каждый промт:
+первый ход поднимает его, следующие — переиспользуют тот же процесс (порт занят →
+новый не нужен). Остановить:
 
 ```powershell
-node C:\Users\thedr\.dsh\bin\workspace-mcp.mjs add blender --cwd D:\REPOS\GOS\alabuga-3d
+pwsh -File D:\REPOS\GOS\blender-mcp\scripts\stop-background.ps1
 ```
 
-### 3. Перезапуск
+Фоновый процесс завершается сам, если Blender упал, — тогда следующий ход поднимет
+новый.
 
-Новый MCP подхватывается при создании сессии. Blender должен быть **открыт**:
-без него сервер отвечает `Could not connect to Blender at 127.0.0.1:9876`.
+## Почему аддон не умеет `-b` сам
 
-## Проверка
+Аддон выполняет команды на главном потоке Blender через `bpy.app.timers`
+(потоки bpy трогать нельзя). В `blender -b` цикла таймеров нет, поэтому `start()`
+отказывается:
 
-1. Blender открыт, порт слушается:
-   `Test-NetConnection 127.0.0.1 -Port 9876`
-2. В сессии DSH есть инструменты `mcp__blender__*`.
-3. `mcp__blender__get_addon_status` возвращает `blender_version` и
-   `addon_version` (ожидается протокол 17, аддон 2.1).
+```text
+BlenderMCP: cannot start server in background mode (blender -b) - commands would never execute
+```
+
+`background-blender.py` не патчит аддон: он создаёт сервер сам и **сам крутит
+очередь команд** в цикле скрипта — этот цикл и есть главный поток. Отсюда рабочая
+схема «Blender закрыт, окно нигде не висит, MCP отвечает».
+
+Проверено на Blender 5.3.0 / аддон 2.1 / протокол 17: `initialize` и
+`tools/call get_addon_status` отвечают из `-b`-процесса.
+
+## Инструменты
+
+`mcp__blender__*` — чтение сцены, выполнение bpy-кода, работа с материалами,
+импорт/экспорт, скриншот вьюпорта, поиск ассетов и генераторы (если подключены).
+Полный список отдаёт сам сервер; в проекте «Алабуга 3D» обычно нужны
+`get_scene_info`, `execute_blender_code`, `get_viewport_screenshot`, `import_asset`.
 
 ## Диагностика
 
-| Симптом | Причина |
+| Симптом | Причина и что делать |
 | --- | --- |
-| `Could not connect to Blender at 127.0.0.1:9876` | Blender закрыт или сокет-сервер аддона не запущен |
-| Инструментов `mcp__blender__*` нет | В `.dsh/mcp.json` проекта нет записи `blender`; либо сессия создана до правки файла |
-| Аддон пропал из Blender | `uvx mcp-for-blender install-addon`, затем включить в Preferences и перезапустить Blender |
-| Порт слушается, но MCP молчит | Версия аддона не совпала: `get_addon_status` покажет `up_to_date: false` и команду обновления |
+| `Could not connect to Blender at 127.0.0.1:9876` | порт свободен и фоновый Blender не поднялся: `BLENDER_EXE`? запусти `with-blender.mjs` вручную и смотри stderr |
+| Инструментов `mcp__blender__*` нет | в `.dsh/mcp.json` проекта нет записи `blender`, либо сессия создана до правки файла |
+| `up_to_date: false` в `get_addon_status` | аддон старее сервера: `uvx mcp-for-blender install-addon`, затем перезапустить Blender |
+| Фоновый Blender ест память | `stop-background.ps1` |
+| Нужен GUI для скриншотов и рендера | `install-project.mjs --mode gui` и открытый Blender |
+
+## Ссылки
+
+- `mcp-for-blender`: <https://mcp-for-blender.com/> (сервер и аддон, сторонний код)
+- DeepSeek Harness: профили, бандлы, `cordis.patch.yml` — см. документацию DSH
 
 ## Лицензия
 
-Конфигурация и скрипты — MIT. Аддон `blender_mcp.py` — сторонний, GPL-3.0
-(© Siddharth Ahuja), в репозиторий не копируется, ставится из `mcp-for-blender`.
+MIT © 2026 thedronzik. Аддон `blender_mcp.py` — сторонний, GPL-3.0 © Siddharth Ahuja,
+в репозиторий не копируется.
