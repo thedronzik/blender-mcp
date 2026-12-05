@@ -1,0 +1,18 @@
+{
+  "name": "@thedronzik/blender-mcp",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DSH MCP bundle for Blender: mcp-for-blender addon over stdio (Blender socket 127.0.0.1:9876)",
+  "files": [
+    "cordis.patch.yml",
+    "project",
+    "scripts",
+    "docs"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
